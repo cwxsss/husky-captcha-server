@@ -1,0 +1,26 @@
+# Python 3.11, single OpenCV distribution for each platform
+annotated-doc==0.0.5
+annotated-types==0.8.0
+anyio==4.15.1
+click==8.5.0
+colorama==0.4.6 ; sys_platform == "win32"
+ddddocr==1.6.1
+fastapi==0.161.1
+flatbuffers==25.12.19
+h11==0.16.0
+idna==3.20
+numpy==2.4.6
+onnxruntime==1.31.0
+opencv-python-headless==5.0.0.93 ; sys_platform != "win32"
+opencv-python==5.0.0.93 ; sys_platform == "win32"
+opentelemetry-api==1.45.1
+packaging==26.3
+pillow==13.0.0
+protobuf==7.36.2
+pydantic==2.14.1
+pydantic_core==2.50.1
+starlette==1.9.0
+typing-inspection==0.4.4 ; sys_platform != "win32"
+typing-inspection==0.4.5 ; sys_platform == "win32"
+typing_extensions==4.16.0
+uvicorn==0.54.0

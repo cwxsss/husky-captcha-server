@@ -1,0 +1,12 @@
+*
+!requirements.txt
+!app/
+!app/**
+!config.json
+!userscript/
+!userscript/xiaochucaptcha.user.js
+!userscript/xiaochucaptcha.meta.js
+**/__pycache__/
+**/*.pyc
+app/static/
+app/core/

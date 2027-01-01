@@ -1,0 +1,13 @@
+{
+  "server": {"host":"127.0.0.1", "port":7070},
+  "storage": {
+    "enabled":true,
+    "sqlite_path":"data/xiaochucaptcha.db",
+    "retention_days":14,
+    "store_samples":false,
+    "store_events":false
+  },
+  "auth": {"daily_limit_per_ip":0},
+  "ocr": {"provider":"ddddocr", "arithmetic":true},
+  "slider": {"method":"auto", "output_mode":"display"}
+}

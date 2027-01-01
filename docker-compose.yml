@@ -1,0 +1,39 @@
+name: xiaochucaptcha
+services:
+  api:
+    image: xiaochucaptcha:${VERSION:-3.2.0}
+    build:
+      context: .
+      args:
+        RUNTIME: ${RUNTIME:-runtime}
+    restart: unless-stopped
+    init: true
+    networks:
+      edge:
+        aliases: [xiaochucaptcha-backend]
+    env_file: .env.private
+    environment:
+      CAPTCHA_SERVER__PORT: 7070
+      CAPTCHA_SERVER__HOST: 0.0.0.0
+      CAPTCHA_STORAGE__SQLITE_PATH: /app/data/xiaochucaptcha.db
+      TZ: Asia/Shanghai
+    volumes:
+      - ./data:/app/data
+      - ./config.json:/app/config.json:ro
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 1g
+    pids_limit: 128
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+networks:
+  edge:
+    name: xiaochucaptcha-edge
+    external: true
